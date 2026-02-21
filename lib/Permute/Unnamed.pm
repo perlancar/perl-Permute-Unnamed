@@ -36,7 +36,7 @@ sub permute_unnamed {
     }
     $code .= " }";
     #say $code;
-    eval $code; if ($@) { warn "$code\n"; die }
+    eval $code; if ($@) { warn "$code\n"; die } ## no critic: BuiltinFunctions::ProhibitStringyEval
     wantarray ? @res : \@res;
 }
 
